@@ -113,11 +113,11 @@ cd drift_orchestrator
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m pytest -q
+python -m pip install -r requirements-offline.txt
+python tools/verify_offline.py
 ```
 
-The test suite includes an offline contract check for the public gateway adapter. It does not contact Ollama or claim to reproduce model outputs.
+This focused offline verification gate covers audit decisions, policy decisions, control-plane invariants, static-analysis baseline helpers, and mocked public gateway contracts. It requires neither Ollama nor model weights, makes no live model requests, and does not constitute a full application or model-experiment test. Dependency installation requires access to a package index; verification itself uses local fixtures and mocks. The CI workflow runs the same command.
 
 For fresh model-experiment reruns, follow [`REPLICATE.md`](REPLICATE.md).
 

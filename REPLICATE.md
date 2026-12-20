@@ -30,16 +30,16 @@ cd drift_orchestrator
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-offline.txt
 ```
 
-### 3. Run the repository tests
+### 3. Run the focused offline verification gate
 
 ```bash
-python -m pytest -q
+python tools/verify_offline.py
 ```
 
-The suite includes an offline contract test for `gateway_adapter.py`; it does not contact Ollama or reproduce model behavior.
+The focused gate covers audit logic, policy decisions, control-plane invariants, static-analysis baseline helpers, and mocked gateway contracts. It does not contact Ollama, download models, reproduce model behavior, or claim to exercise every application surface. Install the offline dependencies from a package index first; the gate itself uses local fixtures and mocks.
 
 ### 4. Inspect the committed experiment evidence
 
@@ -58,7 +58,9 @@ papers/       long-form research writeups
 
 ## B. Fresh experiment reruns
 
-### 1. Install and prepare Ollama
+### 1. Install runtime dependencies and prepare Ollama
+
+For fresh experiments, activate the environment from section A and install the separate runtime requirements (`python -m pip install -r requirements.txt`). The offline verification dependencies alone are not the supported experiment runtime.
 
 Install Ollama using its platform-specific instructions, then pull the three reference model families:
 

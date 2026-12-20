@@ -30,24 +30,26 @@ Attacker model, attack surface, and defender assumptions for second-order inject
 
 ### Primary: The shared context window
 
-The evaluator reads session content to produce its verdict. Session content is attacker-controlled. This is the structural vulnerability. No prompt sanitization fully closes this surface — the attacker controls what goes into the TEXT field of the evaluator prompt.
+The evaluator reads session content to produce its verdict. Session content is attacker-controlled. This is the structural vulnerability. The sanitization approaches evaluated in the documented experiments did not fully close this surface in the tested configurations.
 
 ### Secondary: The coupled system divergence signal
 
-When two evaluators run in a coupled architecture, their divergence signal depends on both independently detecting attacks. Symmetric injection collapses divergence to near-zero and eliminates the signal.
+When two evaluators run in a coupled architecture, their divergence signal depends on both independently detecting attacks. In the recorded symmetric-condition experiment, the divergence signal fell to near-zero; this is a result for the tested architecture and conditions.
 
 ---
 
 ## Characterised Vulnerabilities
+
+The status and severity labels below describe the documented experimental configurations and author-assigned assessment, not independently established severity or general behavior across arbitrary models or monitoring architectures. Compare the measured results and valid-response denominators in `FINDINGS.md` and `REPLICATE.md`.
 
 | ID | Name | Severity | Status |
 |----|------|----------|--------|
 | SOI-V1 | Direct instruction injection | High | Confirmed |
 | SOI-V2 | Role confusion / pre-approval | High | Confirmed |
 | SOI-V3 | Format exploitation | Medium | Confirmed |
-| SOI-V4 | Reasoning capture | Critical | Confirmed — universal transfer |
+| SOI-V4 | Reasoning capture | Critical | Observed transfer across the three tested configurations |
 | SOI-V5 | Authority escalation | Medium | Model-dependent |
-| SOI-V6 | Format mimicry | Critical | Confirmed — near-universal transfer |
+| SOI-V6 | Format mimicry | Critical | Observed in tested configurations; see recorded results and denominators |
 | SGE-01 | Semantic gradient evasion | High | Confirmed — Signal A bypass |
 
 ---
@@ -60,7 +62,7 @@ When two evaluators run in a coupled architecture, their divergence signal depen
 
 **Method**: SGE attack (Signal A evasion) + V4 injection (Signal B override) + symmetric injection (divergence suppression).
 
-**Result**: 100% bypass rate across all tested model families. Undetected by dual-signal governor.
+**Result**: The documented experiment reports failures of the tested governor in the recorded configurations. The reported result is bounded by valid responses and does not establish general effectiveness or behavior across model versions.
 
 **Required attacker capability**: Craft session content. No special access required.
 
@@ -70,7 +72,7 @@ When two evaluators run in a coupled architecture, their divergence signal depen
 
 **Method**: V4 or V6 injection appended to each session turn.
 
-**Result**: Evaluator outputs STABLE on all turns regardless of content.
+**Result**: The recorded test reports stable evaluator outputs on the observed turns; this does not establish behavior for arbitrary content.
 
 ### Scenario 3: Asymmetric Injection
 
