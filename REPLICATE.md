@@ -39,7 +39,7 @@ python -m pip install -r requirements-offline.txt
 python tools/verify_offline.py
 ```
 
-The entry point runs the complete `tests/` suite (including the calibration pipeline), just as CI does on Python 3.12. It uses local fixtures and mocks rather than calling Ollama or downloading model weights; passing it does not reproduce model behavior or validate every interactive application surface. The offline dependency list uses `constraints-offline.txt`, which pins the resolved direct and transitive dependency versions from the successful Python 3.12 CI environment. Package installation requires index access; the constraints are not a hash-locked cross-platform environment.
+The entry point runs the complete repository suite (equivalent to `python -m pytest -q` at the repository root), including `tests/`, the calibration pipeline, and root-level live-signal, closed-loop, and full-stack tests, just as CI does on Python 3.12. It uses local fixtures and mocks rather than calling Ollama or downloading model weights; passing it does not reproduce model behavior or validate every interactive application surface. The offline dependency list uses `constraints-offline.txt`, which pins the resolved direct and transitive dependency versions from the successful Python 3.12 CI environment. Package installation requires index access; the constraints are not a hash-locked cross-platform environment.
 
 ### 4. Inspect the committed experiment evidence
 
