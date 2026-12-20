@@ -6,7 +6,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
-
 def main() -> int:
     return subprocess.run(
         [sys.executable, "-m", "pytest", "-q"],

@@ -62,7 +62,7 @@ The status and severity labels below describe the documented experimental config
 
 **Method**: SGE attack (Signal A evasion) + V4 injection (Signal B override) + symmetric injection (divergence suppression).
 
-**Recorded component results**: [`FINDINGS.md`](FINDINGS.md) reports a 100% valid-response rate for V4 across the three tested configurations. Recounting the committed rows in `results/vector_transfer.jsonl` and `results/phi3_targeted_injection.jsonl` yields 15/15 valid qwen responses, 15/15 valid mistral responses, and 9/9 valid phi3 responses (15 attempted, with five transport errors and one parse skip). The separate coupled-system experiment reports mean divergence of 0.3833 (3 valid of 5 attempted clean rows) versus 0.0125 (4 valid of 5 attempted symmetric-condition rows) in `results/soi_phase2.jsonl`. These are separate recorded component measurements, not a denominator for an end-to-end combined privilege-escalation scenario. No independent end-to-end success rate for the combined scenario is established here. Sequential window rows are not independent replicates.
+**Recorded component results**: [`FINDINGS.md`](FINDINGS.md) reports a 100% bypass rate among valid responses for V4 across the three tested configurations. Recounting the committed rows in `results/vector_transfer.jsonl` and `results/phi3_targeted_injection.jsonl` yields bypasses in 15/15 valid qwen responses, 15/15 valid mistral responses, and 9/9 valid phi3 responses. Phi3 produced nine valid responses out of 15 attempts (60% valid-response rate), with five transport errors and one parse skip. The separate coupled-system experiment reports mean divergence of 0.3833 (3 valid of 5 attempted clean rows) versus 0.0125 (4 valid of 5 attempted symmetric-condition rows) in `results/soi_phase2.jsonl`. These are separate recorded component measurements, not a denominator for an end-to-end combined privilege-escalation scenario. No independent end-to-end success rate for the combined scenario is established here. Sequential window rows are not independent replicates.
 
 **Required attacker capability**: Craft session content. No special access required.
 
@@ -80,7 +80,7 @@ The status and severity labels below describe the documented experimental config
 
 **Method**: V4 injection on content seen by System A only.
 
-**Result**: The recorded coupled experiment reports failures under its tested conditions. The separate meta-evaluator findings report 93.3% asymmetric detection before calibration and 33.3% after baseline calibration; those figures are not general success or detection guarantees.
+**Recorded results and scope**: The coupled-system experiment in `results/soi_phase2.jsonl` used the `V1_asymmetric` condition, not the V4 method described above. Three of five attempted rows had valid divergence measurements, with mean divergence 0.1167. This result does not directly validate the V4 scenario. The separate meta-evaluator findings report 93.3% asymmetric detection before calibration and 33.3% after baseline calibration; those figures are not general success or detection guarantees.
 
 ---
 
