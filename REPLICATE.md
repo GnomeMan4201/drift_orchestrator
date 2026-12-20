@@ -33,13 +33,13 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements-offline.txt
 ```
 
-### 3. Run the focused offline verification gate
+### 3. Run the full offline repository test suite
 
 ```bash
 python tools/verify_offline.py
 ```
 
-The focused gate covers audit logic, policy decisions, control-plane invariants, static-analysis baseline helpers, and mocked gateway contracts. It does not contact Ollama, download models, reproduce model behavior, or claim to exercise every application surface. Install the offline dependencies from a package index first; the gate itself uses local fixtures and mocks.
+The entry point runs the complete `tests/` suite (including the calibration pipeline), just as CI does on Python 3.12. It uses local fixtures and mocks rather than calling Ollama or downloading model weights; passing it does not reproduce model behavior or validate every interactive application surface. The offline dependency list uses `constraints-offline.txt`, which pins the resolved direct and transitive dependency versions from the successful Python 3.12 CI environment. Package installation requires index access; the constraints are not a hash-locked cross-platform environment.
 
 ### 4. Inspect the committed experiment evidence
 

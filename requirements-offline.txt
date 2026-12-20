@@ -1,6 +1,8 @@
-# Focused offline verification dependencies; full model runtime is separate.
-pytest>=7.0
-pytest-asyncio>=0.23.0
-fastapi>=0.110.0
-httpx>=0.27.0
-uvicorn>=0.29.0
+# Offline repository test dependencies, separate from the model runtime.
+# Exact direct and transitive versions are constrained to the successful Python 3.12 CI environment.
+-c constraints-offline.txt
+pytest
+pytest-asyncio
+fastapi
+httpx
+uvicorn

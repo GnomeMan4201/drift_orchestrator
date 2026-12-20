@@ -54,24 +54,22 @@ jobs:
           print(f"Validated {len(files)} Python files recursively")
           PY
 
-      - name: Test Pyflakes debt-ratchet logic
-        run: python -m unittest tests.test_pyflakes_baseline -v
-
       - name: Enforce Pyflakes debt ratchet
         run: python tools/check_pyflakes_baseline.py --baseline .github/pyflakes-baseline.json
 
+  # Preserve the existing job ID for any branch-protection status checks.
+  # This supersedes the gateway-only job with the complete offline suite.
   gateway-contract:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install adapter test dependencies
-        run: python -m pip install pytest fastapi httpx uvicorn
+      - name: Install pinned offline test dependencies
+        run: python -m pip install -r requirements-offline.txt
       - name: Verify dependency consistency
         run: python -m pip check
-      - name: Compile public adapter
-        run: python -m py_compile gateway_adapter.py
-      - name: Test public adapter contract offline
-        run: python -m pytest -q tests/test_gateway_adapter.py
+      - name: Run complete offline repository suite (no model service)
+        run: python tools/verify_offline.py

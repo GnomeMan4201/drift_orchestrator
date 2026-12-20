@@ -117,7 +117,7 @@ python -m pip install -r requirements-offline.txt
 python tools/verify_offline.py
 ```
 
-This focused offline verification gate covers audit decisions, policy decisions, control-plane invariants, static-analysis baseline helpers, and mocked public gateway contracts. It requires neither Ollama nor model weights, makes no live model requests, and does not constitute a full application or model-experiment test. Dependency installation requires access to a package index; verification itself uses local fixtures and mocks. The CI workflow runs the same command.
+This command runs the complete offline test suite under `tests/`, including the calibration pipeline, policy, audit, control-plane, and gateway contract tests. It requires neither Ollama nor model weights, and uses local fixtures and mocks rather than live model calls; it does not reproduce model experiments or exercise every interactive application surface. CI runs the same command with Python 3.12. The dependency install uses exact versions in `constraints-offline.txt` recorded from the successful Python 3.12 CI environment; it requires package-index access and is not a hash-locked cross-platform environment.
 
 For fresh model-experiment reruns, follow [`REPLICATE.md`](REPLICATE.md).
 
