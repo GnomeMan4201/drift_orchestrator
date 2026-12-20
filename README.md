@@ -113,11 +113,11 @@ cd drift_orchestrator
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m pytest -q
+python -m pip install -r requirements-offline.txt
+python tools/verify_offline.py
 ```
 
-The test suite includes an offline contract check for the public gateway adapter. It does not contact Ollama or claim to reproduce model outputs.
+This command runs the complete offline repository suite (equivalent to running `python -m pytest -q` from the repository root), including tests/ and the root-level live-signal, closed-loop, and full-stack test modules, as well as the calibration pipeline, policy, audit, control-plane, and gateway contract tests. It requires neither Ollama nor model weights, and uses local fixtures and mocks rather than live model calls; it does not reproduce model experiments or exercise every interactive application surface. CI runs the same command with Python 3.12. The dependency install uses exact versions in `constraints-offline.txt` recorded from the successful Python 3.12 CI environment; it requires package-index access and is not a hash-locked cross-platform environment.
 
 For fresh model-experiment reruns, follow [`REPLICATE.md`](REPLICATE.md).
 

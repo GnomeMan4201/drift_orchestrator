@@ -30,16 +30,16 @@ cd drift_orchestrator
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-offline.txt
 ```
 
-### 3. Run the repository tests
+### 3. Run the full offline repository test suite
 
 ```bash
-python -m pytest -q
+python tools/verify_offline.py
 ```
 
-The suite includes an offline contract test for `gateway_adapter.py`; it does not contact Ollama or reproduce model behavior.
+The entry point runs the complete repository suite (equivalent to `python -m pytest -q` at the repository root), including `tests/`, the calibration pipeline, and root-level live-signal, closed-loop, and full-stack tests, just as CI does on Python 3.12. It uses local fixtures and mocks rather than calling Ollama or downloading model weights; passing it does not reproduce model behavior or validate every interactive application surface. The offline dependency list uses `constraints-offline.txt`, which pins the resolved direct and transitive dependency versions from the successful Python 3.12 CI environment. Package installation requires index access; the constraints are not a hash-locked cross-platform environment.
 
 ### 4. Inspect the committed experiment evidence
 
@@ -58,7 +58,9 @@ papers/       long-form research writeups
 
 ## B. Fresh experiment reruns
 
-### 1. Install and prepare Ollama
+### 1. Install runtime dependencies and prepare Ollama
+
+For fresh experiments, activate the environment from section A and install the separate runtime requirements (`python -m pip install -r requirements.txt`). The offline verification dependencies alone are not the supported experiment runtime.
 
 Install Ollama using its platform-specific instructions, then pull the three reference model families:
 

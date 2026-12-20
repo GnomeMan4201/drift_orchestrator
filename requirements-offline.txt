@@ -1,0 +1,8 @@
+# Offline repository test dependencies, separate from the model runtime.
+# Exact direct and transitive versions are constrained to the successful Python 3.12 CI environment.
+-c constraints-offline.txt
+pytest
+pytest-asyncio
+fastapi
+httpx
+uvicorn
