@@ -335,9 +335,9 @@ For fresh reruns and environment-recording requirements, see [`REPLICATE.md`](..
 
 ## Companion Papers
 
-- [Semantic Gradient Evasion (SGE): Bypassing Embedding-Based Drift Detectors](https://dev.to/gnomeman4201)
-- [The Dual-Signal Governor: A Control Plane Pattern for Drift-Aware Systems](https://dev.to/gnomeman4201)
-- [Coupled Dual-System Drift Detection: Divergence as a Detection Signal](https://dev.to/gnomeman4201)
+- [Semantic Gradient Evasion (SGE): Bypassing Embedding-Based Drift Detectors](https://dev.to/gnomeman4201/semantic-gradient-evasion-how-embedding-based-drift-detectors-can-be-bypassed-step-by-step-1kl0)
+- [The Dual-Signal Governor: A Control Plane Pattern for Drift-Aware Systems](https://dev.to/gnomeman4201/the-dual-signal-governor-a-control-plane-pattern-for-drift-aware-systems-ojm)
+- Coupled dual-system drift detection was not published as a separate article; it is covered in §5 of this paper (Phase 2: Coupled-System Bypass), with recorded evidence in [`FINDINGS.md`](../FINDINGS.md#coupled-system-bypass) and [`results/coupled_probe.jsonl`](../results/coupled_probe.jsonl)
 
 ---
 

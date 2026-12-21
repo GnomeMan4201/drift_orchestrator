@@ -8,6 +8,13 @@ Threat intelligence feed format. Each release documents new findings, confirmed 
 
 ## [Unreleased] — In Progress
 
+### Reproducibility
+- DOCS: REPLICATE.md now states which historical run parameters were recorded (model tags, timestamps, errors) and which were not (Ollama version, model digests, seed, sampling options)
+- TOOL: `tools/record_run_env.py` records Ollama version, reference-model digests, commit, Python/platform and gateway sampling pins for fresh reruns
+- ADAPTER: optional `GATEWAY_SEED` / `GATEWAY_TEMPERATURE` pins passed to Ollama as `options` and reported by `/health`; unset keeps the original behavior
+- DOCS: companion-paper links in README, the SOI paper and the governor page now point to the articles instead of the DEV.to profile
+- HOUSEKEEPING: LANimals components removed (`ui/lanimals_live.py`, `scripts/start_lanimals_stack.sh`, `scripts/stop_lanimals_stack.sh`, `results/lanimals_state.json`); `firewall/sensation/env_monitor.py` no longer reads external LANimals state and uses the defaults it previously applied when that file was absent
+
 ### Running
 - PROBE: meta_evaluator_calibrated — baseline calibration to reduce 72.2% false alarm rate
 

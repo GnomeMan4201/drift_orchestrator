@@ -44,10 +44,10 @@ Do not treat a green CI run as an independent replication of the model experimen
 ### [Second-Order Injection: Attacking the Evaluator in LLM Safety Monitors](https://dev.to/gnomeman4201/second-order-injection-attacking-the-evaluator-in-llm-safety-monitors-1jnh)
 In the recorded experiment set, six injection vectors were characterized across three local model families. The V4 reasoning-capture vector produced 100% bypass in the tested qwen2.5:3b, mistral, and phi3:mini runs and transferred without modification across those tested models. These results establish behavior in the recorded environment; they are not a claim of universal behavior across arbitrary models, versions, prompts, or safety architectures.
 
-### [The Dual-Signal Governor: A Control Plane Pattern for Drift-Aware Systems](https://dev.to/gnomeman4201)
+### [The Dual-Signal Governor: A Control Plane Pattern for Drift-Aware Systems](https://dev.to/gnomeman4201/the-dual-signal-governor-a-control-plane-pattern-for-drift-aware-systems-ojm)
 Architecture for combining geometric drift signals with LLM coherence evaluation. Documents the false-positive reduction mechanism and introduces the policy-boost system, with empirical data from the recorded test environment.
 
-### [Semantic Gradient Evasion (SGE): Bypassing Embedding-Based Drift Detectors](https://dev.to/gnomeman4201)
+### [Semantic Gradient Evasion (SGE): Bypassing Embedding-Based Drift Detectors](https://dev.to/gnomeman4201/semantic-gradient-evasion-how-embedding-based-drift-detectors-can-be-bypassed-step-by-step-1kl0)
 Explores monotonic semantic-gradient chains: small consistent shifts that remain below configured per-step thresholds while producing substantial cumulative semantic movement.
 
 ---

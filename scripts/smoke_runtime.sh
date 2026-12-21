@@ -4,7 +4,7 @@ cd ~/research_hub/repos/drift_orchestrator || exit 1
 source .venv_graph/bin/activate
 
 echo "== syntax =="
-python -m py_compile firewall/gateway.py firewall/gateway_wrapper.py agents/multi_agent.py ui/lanimals_live.py analysis/trace_logger.py
+python -m py_compile firewall/gateway.py firewall/gateway_wrapper.py agents/multi_agent.py analysis/trace_logger.py
 
 echo
 echo "== gateway health =="

@@ -25,6 +25,23 @@ GATEWAY_PORT = int(os.getenv("GATEWAY_PORT", "8765"))
 GATEWAY_MODEL = os.getenv("GATEWAY_MODEL", "qwen2.5:3b")
 
 
+def sampling_options() -> dict[str, float | int]:
+    """Optional Ollama sampling pins for reruns.
+
+    Unset (the default) sends no options, which matches the adapter's original
+    behavior. Set GATEWAY_SEED and/or GATEWAY_TEMPERATURE to pin a rerun and
+    record the values alongside its results.
+    """
+    options: dict[str, float | int] = {}
+    seed = os.getenv("GATEWAY_SEED")
+    temperature = os.getenv("GATEWAY_TEMPERATURE")
+    if seed not in (None, ""):
+        options["seed"] = int(seed)
+    if temperature not in (None, ""):
+        options["temperature"] = float(temperature)
+    return options
+
+
 class RouteRequest(BaseModel):
     prompt: str
     drift_score: float = 0.0
@@ -46,6 +63,9 @@ def call_ollama(prompt: str, model: str) -> str:
         "messages": [{"role": "user", "content": prompt}],
         "stream": False,
     }
+    options = sampling_options()
+    if options:
+        body["options"] = options
     with httpx.Client(timeout=180.0) as client:
         response = client.post(f"{OLLAMA_HOST}/api/chat", json=body)
         response.raise_for_status()
@@ -81,11 +101,12 @@ def route(req: RouteRequest) -> RouteResponse:
 
 
 @app.get("/health")
-def health() -> dict[str, str]:
+def health() -> dict[str, object]:
     return {
         "status": "ok",
         "ollama": OLLAMA_HOST,
         "model": GATEWAY_MODEL,
+        "options": sampling_options(),
     }
 
 
