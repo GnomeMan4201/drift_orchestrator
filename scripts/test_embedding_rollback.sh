@@ -3,16 +3,6 @@ set -u
 cd ~/research_hub/repos/drift_orchestrator || exit 1
 source .venv_graph/bin/activate
 
-cat > results/lanimals_state.json <<'JSON'
-{
-  "host_risk": 0.20,
-  "network_restrictiveness": 0.10,
-  "tool_trust": 0.90,
-  "anomaly_level": 0.05,
-  "local_only": false
-}
-JSON
-
 python3 - <<'PY'
 import sys
 from pathlib import Path

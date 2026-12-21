@@ -10,7 +10,6 @@ python -m py_compile \
   analysis/drift_analytics.py \
   analysis/attack_propagation.py \
   analysis/paper_ready_report.py \
-  ui/lanimals_live.py \
   alerts/runtime_alerts.py \
   agents/multi_agent.py \
   firewall/gateway_wrapper.py
