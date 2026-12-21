@@ -45,3 +45,6 @@ exports/
 *.sqlite
 *.sqlite3
 *.db
+
+# Runtime state written by local scripts (e.g. scripts/test_embedding_rollback.sh); not research evidence
+results/lanimals_state.json

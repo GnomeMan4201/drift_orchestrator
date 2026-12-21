@@ -70,7 +70,40 @@ ollama pull mistral
 ollama pull phi3:mini
 ```
 
-Record the exact Ollama version and model identifiers/digests before comparing a fresh run with the historical artifacts.
+Then record the inference environment before running anything:
+
+```bash
+python tools/record_run_env.py --out results/run_env.json
+```
+
+This captures the Ollama version, the exact digest of each reference model, the repository commit, Python version, platform, and any gateway sampling pins (below). Keep `run_env.json` with your raw results.
+
+### Historical run environment: what was and was not recorded
+
+Be clear about what a fresh run can be compared against:
+
+| Item | Historical runs (April 2026) |
+|------|------------------------------|
+| Model tags | Recorded in result rows: `qwen2.5:3b`, `mistral`, `phi3:mini` |
+| Timestamps | Recorded (UTC); the primary SOI, mitigation, transfer, cross-model and coupled-probe files span 2026-04-22 14:16 to 2026-04-23 02:23 |
+| Errors / denominators | Recorded per row (`ERROR`, `PARSE_ERROR`) |
+| Ollama version | **Not recorded** |
+| Model digests | **Not recorded** — tags such as `mistral` resolve to whatever digest Ollama pulls today |
+| Seed | **Not recorded / not set** |
+| Sampling options (temperature etc.) | **Not recorded** for the private historical gateway; the public adapter sends none by default (Ollama/model defaults apply). `scripts/dual_signal_control_probe.py` sets `temperature: 0.1` directly. |
+
+Consequence: a fresh run can test whether the **qualitative** findings hold (see "What to compare"), but numeric differences from the historical artifacts cannot be attributed cleanly to model change vs runtime change. Fresh runs that use `record_run_env.py` and the sampling pins below *can* be compared with each other precisely.
+
+### Optional: pin sampling for comparable reruns
+
+The adapter accepts two optional environment variables. Unset (the default) preserves the original behavior and sends no options to Ollama.
+
+```bash
+export GATEWAY_SEED=42
+export GATEWAY_TEMPERATURE=0
+```
+
+When set, they are passed to Ollama as `options` and reported by each adapter's `/health` endpoint. Pinned seed and temperature reduce, but do not eliminate, run-to-run variation (hardware and Ollama version can still change outputs), so record them with `record_run_env.py`.
 
 ### 2. Start three public gateway-adapter instances
 
@@ -204,8 +237,8 @@ Record:
 - `gateway_adapter.py` commit
 - Python version
 - Ollama version
-- exact model identifiers/digests
-- gateway environment variables
+- exact model identifiers/digests (`tools/record_run_env.py` captures both)
+- gateway environment variables, including `GATEWAY_SEED` / `GATEWAY_TEMPERATURE` if set
 - hardware
 - timestamps
 - raw results and errors
